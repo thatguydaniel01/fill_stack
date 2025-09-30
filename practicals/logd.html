@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Premium Auth — Single-file Preview</title>
+
+  <!-- Inter font for premium feel (Apple-like) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ---------- Global / Typography ---------- */
+    :root{
+      --bg:#071124;
+      --card:#0f1724;
+      --muted:#9aa4b2;
+      --accent1:#7c3aed;
+      --accent2:#4f46e5;
+      --glass-border: rgba(255,255,255,0.06);
+      --glass-bg: rgba(255,255,255,0.04);
+      --glass-bg-2: rgba(255,255,255,0.03);
+    }
+    [data-theme="light"]{
+      --bg: #f6f8fb;
+      --card: rgba(255,255,255,0.9);
+      --muted:#5b6b7a;
+      --glass-border: rgba(16,24,40,0.06);
+      --glass-bg: rgba(255,255,255,0.65);
+      --glass-bg-2: rgba(255,255,255,0.5);
+    }
+    html,body,#root{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:
+        radial-gradient(600px 400px at 10% 10%, rgba(124,58,237,0.12), transparent 10%),
+        radial-gradient(500px 380px at 90% 90%, rgba(6,182,212,0.08), transparent 15%),
+        var(--bg);
+      color: white;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      box-sizing:border-box;
+    }
+
+    /* ---------- Layout ---------- */
+    .shell{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:28px;
+      align-items:center;
+    }
+    @media(min-width:900px){
+      .shell{ grid-template-columns: 1fr 460px; }
+    }
+
+    /* ---------- Left promo (Apple-like) ---------- */
+    .promo{
+      padding:28px;
+      border-radius:18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border:1px solid var(--glass-border);
+      backdrop-filter: blur(10px) saturate(120%);
+      box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+    }
+    .promo h1{ margin:8px 0 6px; font-size:28px; letter-spacing:-0.02em; font-weight:600 }
+    .promo p{ color:var(--muted); margin:0 0 18px; font-size:15px }
+    .promo ul{ list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:12px }
+    .promo li{ display:flex; gap:12px; align-items:center; color:var(--muted) }
+    .badge{
+      width:44px; height:44px; border-radius:10px;
+      display:inline-flex; align-items:center; justify-content:center;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2));
+      color:white; box-shadow:0 6px 18px rgba(79,70,229,0.18);
+      flex-shrink:0;
+    }
+    .promo-actions{ margin-top:18px; display:flex; gap:12px; align-items:center }
+
+    /* ---------- Card ---------- */
+    .card{
+      border-radius:20px;
+      padding:20px;
+      background: linear-gradient(180deg, var(--glass-bg), var(--glass-bg-2));
+      border:1px solid var(--glass-border);
+      backdrop-filter: blur(10px) saturate(120%);
+      box-shadow: 0 20px 60px rgba(2,6,23,0.65);
+    }
+    @media(min-width:900px){
+      .card{ padding:28px }
+    }
+
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{
+      width:56px; height:56px; border-radius:12px;
+      background:linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:inline-flex; align-items:center; justify-content:center; color:white;
+      box-shadow:0 8px 28px rgba(79,70,229,0.14);
+      flex-shrink:0;
+    }
+    h2{ margin:0; font-size:18px; font-weight:600 }
+    .sub{ color:var(--muted); font-size:13px }
+
+    /* ---------- OAuth buttons ---------- */
+    .oauths{ display:flex; flex-direction:column; gap:10px; margin-top:12px }
+    .btn {
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; border-radius:10px; cursor:pointer; font-weight:600;
+      border:1px solid rgba(255,255,255,0.06);
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .btn:hover{ transform: translateY(-3px); box-shadow:0 12px 30px rgba(2,6,23,0.4) }
+    .btn-google{ background:white; color:#202428 }
+    .btn-apple{ background:#111; color:white }
+
+    /* ---------- Divider ---------- */
+    .divider{ display:flex; align-items:center; gap:12px; margin:16px 0; color:var(--muted); font-size:13px }
+    .divider .bar{ flex:1; height:1px; background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04)) }
+
+    /* ---------- Toggle tabs ---------- */
+    .mode-tabs{ display:flex; gap:8px; margin-bottom:12px }
+    .tab{
+      flex:1; padding:10px; border-radius:10px; text-align:center; cursor:pointer; font-weight:600;
+      transition: transform .14s ease, box-shadow .14s ease;
+      background:transparent; border:1px solid transparent;
+    }
+    .tab.active{
+      background: linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:white; box-shadow: 0 10px 28px rgba(79,70,229,0.12);
+      transform: translateY(-3px);
+    }
+
+    /* ---------- Form ---------- */
+    form{ display:flex; flex-direction:column; gap:12px; margin-top:6px }
+    label{ display:flex; flex-direction:column; gap:6px; font-size:13px; color:var(--muted) }
+    input[type="text"], input[type="email"], input[type="password"]{
+      appearance:none; border:0; padding:12px 40px 12px 12px; border-radius:10px; font-size:15px;
+      background: rgba(255,255,255,0.02); color:inherit;
+      outline: none; transition: box-shadow .12s ease, transform .08s ease;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    input:focus{ box-shadow: 0 6px 24px rgba(124,58,237,0.08); transform: translateY(-2px) }
+
+    .pw-toggle{ position:relative }
+    .pw-toggle button{
+      position:absolute; right:8px; top:8px; background:transparent; border:0; color:var(--muted); cursor:pointer;
+    }
+
+    .strength{
+      height:8px; border-radius:999px; overflow:hidden; background:rgba(255,255,255,0.03);
+    }
+    .strength > i{ display:block; height:100%; width:0%; transition: width .28s ease }
+    .strength-label{ font-size:12px; color:var(--muted); display:flex; justify-content:space-between }
+
+    .actions{ display:flex; align-items:center; justify-content:space-between; margin-top:6px; font-size:14px; color:var(--muted) }
+    .actions a{ color: #a78bfa; text-decoration:none; }
+    .actions a:hover{ text-decoration:underline }
+
+    .submit{
+      margin-top:8px; padding:12px; border-radius:12px; color:white; font-weight:700; border:0;
+      background: linear-gradient(90deg,var(--accent1),var(--accent2)); cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    .submit:disabled{ opacity:0.6; cursor:not-allowed }
+
+    /* ---------- small status / messages ---------- */
+    .status{ min-height:20px; margin-top:6px; font-size:13px }
+    .status.error{ color:#f87171 }
+    .status.ok{ color:#86efac }
+
+    /* ---------- micro footer ---------- */
+    .micro{ margin-top:12px; font-size:12px; color:var(--muted) }
+
+    /* ---------- dark -> light adjustments for body text color ---------- */
+    [data-theme="light"] body, [data-theme="light"] .promo li{ color:#0b2540 }
+    [data-theme="light"] .promo p{ color:#334155 }
+    [data-theme="light"] .status.error{ color:#b91c1c }
+    [data-theme="light"] .status.ok{ color:#065f46 }
+
+    /* ---------- focus-visible for accessibility ---------- */
+    :focus{ outline: none }
+    :focus-visible{ box-shadow:0 0 0 4px rgba(124,58,237,0.12); border-radius:8px }
+  </style>
+</head>
+<body>
+  <!-- data-theme toggles between dark/light -->
+  <div id="root" data-theme="dark"></div>
+
+  <!-- React + Babel CDN for single-file JSX (suitable for CodePen preview) -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/babel-standalone@6.26.0/babel.min.js"></script>
+
+  <!-- App code (JSX) -->
+  <script type="text/babel">
+    // Single-file premium auth preview
+    // Uses React 18 (CDN) and Babel to transpile JSX in the browser.
+    // Meant for quick prototyping; for production use bundlers (Vite/Next).
+
+    const { useState, useEffect, useRef } = React;
+
+    /* ---------- password strength estimator (small, zero-deps) ---------- */
+    function estimatePasswordStrength(pw){
+      let score = 0;
+      const suggestions = [];
+      if(!pw || pw.length === 0) return { score: 0, suggestions: ['Enter a password'] };
+      if(pw.length >= 8) score++;
+      else suggestions.push('Use at least 8 characters');
+      if(/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score++;
+      else suggestions.push('Mix upper and lower case');
+      if(/[0-9]/.test(pw)) score++;
+      else suggestions.push('Add numbers');
+      if(/[^A-Za-z0-9]/.test(pw)) score++;
+      else suggestions.push('Add symbols for extra strength');
+      score = Math.min(score, 4);
+      return { score, suggestions };
+    }
+
+    /* ---------- small accessible button component ---------- */
+    function IconButton({ children, ...props }){
+      return <button {...props} style={{ display:'inline-flex', alignItems:'center', gap:8 }} />;
+    }
+
+    /* ---------- Main component ---------- */
+    function App(){
+      // mode toggle: 'login' | 'signup'
+      const [mode, setMode] = useState('login');
+      // form
+      const [fullname, setFullname] = useState('');
+      const [email, setEmail] = useState('');
+      const [password, setPassword] = useState('');
+      const [show, setShow] = useState(false);
+      const [remember, setRemember] = useState(true);
+      const [status, setStatus] = useState({ kind: '', text: '' });
+      const [loading, setLoading] = useState(false);
+
+      // theme
+      const [theme, setTheme] = useState('dark');
+      useEffect(()=>{
+        // try restore theme
+        const t = localStorage.getItem('preview_theme');
+        if(t){ setTheme(t); document.getElementById('root').setAttribute('data-theme', t); }
+        else { document.getElementById('root').setAttribute('data-theme', theme); }
+      }, []);
+
+      function toggleTheme(){
+        const next = theme === 'dark' ? 'light' : 'dark';
+        setTheme(next);
+        document.getElementById('root').setAttribute('data-theme', next);
+        localStorage.setItem('preview_theme', next);
+      }
+
+      // password strength mapping
+      const { score, suggestions } = estimatePasswordStrength(password);
+      const strengthPct = (score / 4) * 100;
+      const strengthLabel = ['Empty','Weak','Fair','Good','Strong'][score] || 'Weak';
+
+      // simple accessible submission handler (mocks server calls)
+      async function onSubmit(e){
+        e && e.preventDefault();
+        setStatus({ kind:'', text: '' });
+        // client validation
+        if(!email || !/^\S+@\S+\.\S+$/.test(email)){ setStatus({ kind:'error', text:'Please enter a valid email address.' }); return; }
+        if(!password || password.length < 6){ setStatus({ kind:'error', text:'Password must be 6+ characters.' }); return; }
+
+        setLoading(true);
+        // fake network
+        await new Promise(r => setTimeout(r, 900));
+        if(mode === 'signup'){
+          setStatus({ kind:'ok', text:`Welcome ${fullname || 'friend'} — verification email sent to ${email} (mock).` });
+          setFullname(''); setEmail(''); setPassword('');
+        } else {
+          setStatus({ kind:'ok', text:`Welcome back — signed in (mock).` });
+        }
+        setLoading(false);
+      }
+
+      // keyboard affordance: switch tabs with left/right
+      function onKeySwitch(e){
+        if(e.key === 'ArrowLeft' || e.key === 'ArrowRight'){
+          setMode(m => m === 'login' ? 'signup' : 'login');
+        }
+      }
+
+      return (
+        <div className="shell" role="main" aria-labelledby="app-title">
+          {/* Left promo column */}
+          <section className="promo" aria-hidden={false}>
+            <div style={{display:'flex', alignItems:'center', gap:12}}>
+              <div className="badge" aria-hidden>
+                {/* decorative star icon */}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
+                  <path d="M12 2l3.5 7H20l-5.5 4L16 22l-4-2.8L8 22l1.5-9L4 9h4.5L12 2z" fill="currentColor"/>
+                </svg>
+              </div>
+              <div>
+                <div style={{fontWeight:700}}>NITA</div>
+                <div style={{fontSize:12, color:'var(--muted)'}}>Premium authentication UI</div>
+              </div>
+            </div>
+
+            <h1 id="app-title">Secure, delightful sign-in</h1>
+            <p>Apple-like calmness, Google-grade validation, Airbnb-level social CTAs, and Stripe-style animated feedback — combined into a single experience.</p>
+
+            <ul>
+              <li><strong style={{color:'white'}}>Minimal</strong> layout with glassmorphism</li>
+              <li><strong style={{color:'white'}}>Accessible</strong> forms (ARIA + keyboard nav)</li>
+              <li><strong style={{color:'white'}}>Secure</strong> patterns demoed (mock)</li>
+            </ul>
+
+            <div className="promo-actions">
+              <button className="btn" onClick={()=>setMode(m=>m==='login'?'signup':'login')} aria-pressed={mode==='signup'}>
+                Switch to {mode==='login'?'Sign up':'Login'}
+              </button>
+              <button className="btn" onClick={toggleTheme}>
+                {theme === 'dark' ? 'Light' : 'Dark'} mode
+              </button>
+            </div>
+          </section>
+
+          {/* Right card / auth */}
+          <section className="card" aria-labelledby="auth-heading">
+            <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:12}}>
+              <div className="brand">
+                <div className="logo" aria-hidden>
+                  {/* lock icon */}
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z" fill="currentColor"/>
+                  </svg>
+                </div>
+                <div>
+                  <h2 id="auth-heading">{mode === 'login' ? 'Sign in' : 'Create account'}</h2>
+                  <div className="sub">Secure, fast and inclusive</div>
+                </div>
+              </div>
+
+              <div>
+                <button className="btn" onClick={toggleTheme} aria-label="Toggle theme">{theme==='dark'?'Light':'Dark'}</button>
+              </div>
+            </div>
+
+            {/* OAuth buttons (UI-only): in production, link these to secure server-side OAuth flows */}
+            <div className="oauths" role="list" aria-label="Sign in with">
+              <div className="btn btn-google" role="listitem" tabIndex="0" onClick={()=>setStatus({kind:'ok', text:'Starting Google OAuth (mock).'})}>
+                <svg width="18" height="18" viewBox="0 0 48 48" style={{marginLeft:4}}>
+                  <path fill="#4285F4" d="M44.5 20H24v8.5h11.9..."></path>
+                </svg>
+                Continue with Google
+              </div>
+              <div className="btn btn-apple" role="listitem" tabIndex="0" onClick={()=>setStatus({kind:'ok', text:'Starting Apple OAuth (mock).'})}>
+                <svg width="18" height="18" viewBox="0 0 24 24">
+                  <path fill="white" d="M16.365 1.43c0 1.02..."></path>
+                </svg>
+                Continue with Apple
+              </div>
+            </div>
+
+            <div className="divider" aria-hidden>
+              <span className="bar"></span>
+              <span>or continue with email</span>
+              <span className="bar"></span>
+            </div>
+
+            {/* tab-like mode switch */}
+            <div className="mode-tabs" role="tablist" aria-label="Authentication mode" onKeyDown={onKeySwitch}>
+              <button className={'tab ' + (mode==='login'?'active':'')} role="tab" aria-selected={mode==='login'} onClick={()=>setMode('login')}>Login</button>
+              <button className={'tab ' + (mode==='signup'?'active':'')} role="tab" aria-selected={mode==='signup'} onClick={()=>setMode('signup')}>Sign up</button>
+            </div>
+
+            {/* Animated panel flip imitation: we use CSS transitions with transform for a subtle 3D feel */}
+            <div style={{
+              perspective: '900px',
+              transformStyle: 'preserve-3d'
+            }}>
+              <div style={{
+                transform: mode === 'signup' ? 'rotateY(-6deg) translateX(0)' : 'rotateY(0deg)',
+                transition: 'transform 360ms cubic-bezier(.2,.9,.2,1)'
+              }} aria-live="polite">
+                <form onSubmit={onSubmit}>
+                  {mode === 'signup' && (
+                    <label>
+                      Full name
+                      <input type="text" value={fullname} onChange={e=>setFullname(e.target.value)} placeholder="Jane Doe" aria-label="Full name" />
+                    </label>
+                  )}
+
+                  <label>
+                    Email
+                    <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@company.com" aria-label="Email address" required />
+                  </label>
+
+                  <label className="pw-toggle">
+                    Password
+                    <div style={{position:'relative'}}>
+                      <input
+                        type={show ? 'text' : 'password'}
+                        value={password}
+                        onChange={e=>setPassword(e.target.value)}
+                        placeholder="Strong password"
+                        aria-label="Password"
+                        required
+                      />
+                      <button type="button" aria-label={show ? 'Hide password' : 'Show password'} className="pw-toggle-btn" onClick={()=>setShow(s=>!s)} style={{position:'absolute', right:8, top:8, background:'transparent', border:0, color:'var(--muted)', cursor:'pointer'}}>
+                        {show ? 'Hide' : 'Show'}
+                      </button>
+                    </div>
+
+                    {/* password strength */}
+                    <div style={{marginTop:8}}>
+                      <div className="strength" aria-hidden>
+                        <i style={{
+                          width: strengthPct + '%',
+                          background: score >= 3 ? 'linear-gradient(90deg,#34d399,#06b6d4)' : 'linear-gradient(90deg,#f97316,#f43f5e)'
+                        }} />
+                      </div>
+                      <div className="strength-label" aria-hidden>
+                        <span>{strengthLabel}</span>
+                        <span>{password.length ? `${password.length} chars` : ''}</span>
+                      </div>
+                    </div>
+                    {mode === 'signup' && <div style={{marginTop:8, fontSize:13, color:'var(--muted)'}}>Suggestions: {suggestions.slice(0,2).join(', ')}</div>}
+                  </label>
+
+                  <div className="actions">
+                    <label style={{display:'inline-flex', alignItems:'center', gap:8}}>
+                      <input type="checkbox" checked={remember} onChange={e=>setRemember(e.target.checked)} aria-label="Remember me" />
+                      Remember me
+                    </label>
+
+                    <a href="#" onClick={(e)=>{ e.preventDefault(); setStatus({kind:'ok', text:'Password reset link sent (mock).'}) }}>Forgot password?</a>
+                  </div>
+
+                  <button disabled={loading} className="submit" type="submit" aria-busy={loading}>
+                    {loading ? 'Working...' : (mode === 'login' ? 'Sign in securely' : 'Create account')}
+                  </button>
+
+                  <div className={'status ' + (status.kind === 'error' ? 'error':'') + (status.kind === 'ok' ? ' ok':'')} role={status.kind === 'error' ? 'alert':'status'} aria-live="polite">
+                    {status.text}
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <div className="micro">By continuing you agree to the <a href="#" style={{color:'#a78bfa'}}>Terms</a> and <a href="#" style={{color:'#a78bfa'}}>Privacy Policy</a>.</div>
+          </section>
+        </div>
+      );
+    }
+
+    // render
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(<App />);
+  </script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!--day1-->
+<!--for my logbook write that i did html today full meaning of html and simple text formatting structure,talk about text styling, talk about how i put these text structure that i learnt inside the paragraph i wrote using lorem300 and also write about div and how you make comments on html, also talking about -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/styles/style.css">
+</head>
+<body>
+ <!--day 2-6. for my log book i have to summarize all these, i did a project on writing a letter to my boss using what i learnt-->
+  external link
+ <a href="https/www.google.com">Visit google</a>
+ <br>
+
+ internal link
+ <a href="about.html">Go to page</a>
+ <br>
+
+ Email link
+ <a href="mailto:someone">Send mail</a>
+ <br>
+
+ phone link
+ <a href="tel:+12345876">Call Us</a>
+ <br>
+
+ link section
+ <a href="#section-id">Go to section</a>
+ <br>
+
+ Download link
+ <a href="file.pdf" download>aod>Go to section</a>
+ <br>
+
+ open in new tab
+ <a href="about.html" target="_blank" aod>Go to section</a>
+ <br>
+
+ Image and Media
+
+ <img src="./IMG_5309.JPG" alt="logo"  style="max-width: 300px; height= auto">
+
+ Responsive image
+ <img src="IMG_5328.JPG" alt="logo" style="max-width: 300px; height= auto">
+
+ <!--week2(day1):leanring about nesting and how to put images and audio, and nesting attributes like type, start etc we also learned how to list ordered list and unordered list we'll also do a project of setting exam questions using only html and also definition list and also table-->
+ <!--audio and video-->
+ <audio controls>
+    <source src="audio.mp3" type="audio/mpeg">
+ </audio>
+
+ <video controls width="500">
+    <source src="video.mp4" type="video/mp4">
+ </video>
+ <br>
+ <br>
+
+ <!--list-->
+ unordered lists and ordered lists
+
+ <ul>
+    <li>
+        first Step
+        <ol>
+            <li>First Step</li>
+            <li>Second Step</li>
+            <li>Third Step</li>
+        </ol>
+    </li>
+    <li>Second Step</li>
+    <li>Third Step</li>
+ </ul>
+
+  <ol start="5">
+    <li>
+        first Step
+        <ul>
+            <li>First Step</li>
+            <li>Second Step</li>
+            <li>Third Step</li>
+        </ul>
+    </li>
+    <li>Second Step</li>
+    <li>Third Step</li>
+ </ol>
+
+ <br>
+ <br>
+ <br>
+
+ <!--definition list-->
+ <dl>
+    <dt>
+        html
+    </dt>
+    <dd>hypertext markup language</dd>
+    <dt>css</dt>
+    <dd>cascading style sheets</dd>
+ </dl>
+
+ <!--tables-->
+ <table>
+    <thead>
+        <tr>
+            <th>header1</th>
+            <th>header2</th>
+            <th>header3</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>data 1</td>
+            <td>data 2</td>
+            <td>data 3</td>
+        </tr>
+        <tr>
+            <td>data 4</td>
+            <td>data 5</td>
+            <td>data 6</td>
+        </tr>
+    </tbody>
+    <tfoot>
+        <tr>
+            <td>footer 1</td>
+            <td>footer 2</td>
+            <td>footer 3</td>
+        </tr>
+    </tfoot>
+ </table>
+ <!--week 2 day2-->
+ <!--form in html-->
+ <form action="" method="">
+    <fieldset>
+        <legend>personal information</legend>
+
+        <!--test input-->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <br>
+
+        <!--email input-->
+        <label for="email">Email:</label>
+        <input type="email" id="name" name="name" required>
+        <br>
+
+        <!--password input-->
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <br>
+
+        <!--number input-->
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" required>
+        <br>
+
+        <!--email input-->
+        <label for="email">Email:</label>
+        <input type="email" id="name" name="name" required>
+        <br>
+
+        <!--dobinput-->
+        <label for="birthdate">DOB:</label>
+        <input type="date" id="name" name="name" required>
+        <br>
+
+        <legend>Gender</legend>
+
+        <input type="radio" id="male" id>
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" id>
+        <label for="female">Female</label>
+
+        <input type="checkbox" id="newsletter" id>
+        <label for="newsletter">Newsletter</label>
+        <br>
+
+        <!-- Dropdown select -->
+        <label for="country"> Country</label>
+        <select name="country" id="country" name="country">
+          <option value="">Select a country</option>
+          <option value="us">United States</option>
+          <option value="uk">United Kingdom</option>
+          <option value="ca">Canada</option>
+        </select>
+        <br>
+         <!-- Textarea -->
+          <label for="comments">Comments</label>
+          <textarea name="comments" id="comment" rows="4" cols="50"></textarea>
+        <br>
+          <!-- file upload -->
+           <label for="file">Upload file</label>
+           <input type="file" name="file" accept=".pdf, .doc, .docx">
+        <br>
+           <!-- Submit button -->
+            <input type="submit" value="Submit">
+            <button type="submit">Submit</button>
+            <button type="reset">Reset Form</button>
+    </fieldset>
+ </form>
+
+ <!--week 3 day 1-->
+ <!--the 20 input fields-->
+ <input type="text"/>
+ <input type="email"/>
+ <input type="password"/>
+ <input type="number"/>
+ <input type="tel"/>
+ <input type="url"/>
+ <input type="search"/>
+ <input type="date"/>
+ <input type="time"/>
+ <input type="datetime-local"/>
+ <input type="month"/>
+ <input type="week"/>
+ <input type="color"/>
+ <input type="range"/>
+ <input type="file"/>
+ <input type="hidden"/>
+ <input type="checkbox"/>
+ <input type="radio"/>
+ <input type="submit"/>
+ <input type="reset"/>
+ <input type="button"/>
+
+ <!-- Semantic HTML5 Elements -->
+
+  <!-- Layout Elements -->
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <header>
+        <h1>Article Title</h1>
+        <time datetime="2025-09-23">September 23, 2025</time>
+      </header>
+
+      <section>
+        <h2>Section Heading</h2>
+        <h2>Section content</h2>
+      </section>
+
+      <aside>
+        <h3>Related Links</h3>
+        <ul>
+          <li><a href="#">Link 1</a></li>
+          <li><a href="#">Link 2</a></li>
+        </ul>
+      </aside>
+    </article>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 your Website. All right reserved.</p>
+  </footer>
+
+  <!-- Content Elements -->
+  <figure>
+    <img src="image.jpg" alt="Description">
+    <figcaption>Image caption</figcaption>
+  </figure>
+
+  <details>
+    <summary>Click to expand</summary>
+    <p>Hidden content that can be toggled</p>
+  </details>
+
+  <progress value="70" max="100">70%</progress>
+  <meter value="6" min="0" max="10">6 out of 10</meter>
+  <address>
+    Contact: <a href="mailto:email@exmaple.com">email@exmaple.com</a>
+  </address>
+
+  <!--week 3 day 2-->
+
+   <!-- Meta Tags and Head Elements -->
+  
+      <!-- character encoding -->
+       <head>
+      <meta charset="UTF-8" />
+
+      <!-- Viewport for responsive design -->
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+      <!-- Page description -->
+      <meta name="description" content="Page description for search engine" />
+
+      <!-- Keywords -->
+      <meta name="keywords" content="html, web development, tutorial" />
+
+      <!-- Author -->
+      <meta name="author" content="Your Name" />
+
+      <!-- Refresh page-->
+      <meta http-equiv="refresh" content="30" />
+
+      <!-- CSS link -->
+      <link rel="stylesheet" href="styles.css" />
+
+      <!-- favicon -->
+      <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+      <!-- External fonts -->
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+      <!-- JavaScript -->
+      <script src="script.js"></script>
+
+
+ <!--html entites-->
+
+  &lt;      less than
+  &gt;      greater than
+  &amp;     ampersand
+  &quot;    quotation mark
+  &apos;    apostrophe
+  &nbsp;    Non-breaking space
+  &copy;    copyright
+  &reg;     registered
+  &trade;   trademark
+  &euro;    euro
+  &pound;   pound
+  &yen;     yen
+  &sect;    section
+  &para;    paragraph
+
+
+
+  <!--week4(day 1) we learnt how to install git setup git hub and netlify-->
+</body>
+</html>
